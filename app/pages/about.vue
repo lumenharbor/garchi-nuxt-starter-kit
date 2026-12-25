@@ -158,8 +158,7 @@ useHead({
 const steps = [
   { num: '01', pre: 'Provide your api key in ', code: '.env', post: '' },
   { num: '02', pre: 'Create your first page on ', link: { href: 'https://garchi.co.uk', label: 'Garchi CMS' }, post: '' },
-  { num: '03', pre: 'Check out ', code: 'components/garchi', post: ' folder for example components' },
-  { num: '04', pre: 'Check out ', code: 'types/garchi.d.ts', post: ' for types' },
-  { num: '05', pre: 'Check out ', code: 'utils/garchi.ts', post: ' for helper functions' },
+  { num: '03', pre: 'Check out ', code: 'app/components/garchi', post: ' folder for example components' },
+  { num: '04', pre: 'Check out ', code: 'server/utils/garchi.ts', post: ' for helper functions' },
 ]
 </script>

@@ -4,11 +4,12 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
+  // Set these in .env as NUXT_GARCHI_API_KEY and so on, not here, so they stay out of git.
   runtimeConfig: {
     GARCHI_API_URL: "https://garchi.co.uk/api/v2",
-    GARCHI_API_KEY: "your_api_key",
-    GARCHI_PREVIEW_TOKEN: "your_preview_token_from_space_settings",
-    GARCHI_SPACE_UID: "your_space_uid",
+    GARCHI_API_KEY: "",
+    GARCHI_PREVIEW_TOKEN: "",
+    GARCHI_SPACE_UID: "",
   },
   css: ["~/assets/css/main.css"],
 

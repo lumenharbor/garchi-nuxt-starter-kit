@@ -10,7 +10,7 @@ an existing one.
 
 ## Requirements
 
-- Node.js 20+
+- Node.js 22.22.3+, 24.15+ or 26+
 - A free Garchi account — [sign up](https://garchi.co.uk)
 
 ## Quick start
@@ -21,31 +21,45 @@ cd garchi-nuxt-starter-kit
 npm install
 ```
 
-Credentials live in `runtimeConfig` in `nuxt.config.ts` 
+Copy the example env file and add your Garchi credentials to `.env`:
 
-**There's no `.env` to copy. Open it and replace the placeholders:**
+```bash
+cp .env.example .env
+```
 
-```ts
-runtimeConfig: {
-  GARCHI_API_URL: "https://garchi.co.uk/api/v2",
-  GARCHI_API_KEY: "your_api_key",
-  GARCHI_PREVIEW_TOKEN: "your_preview_token_from_space_settings",
-  GARCHI_SPACE_UID: "your_space_uid",
-},
+```env
+NUXT_GARCHI_API_KEY=your_api_key
+NUXT_GARCHI_PREVIEW_TOKEN=
+NUXT_GARCHI_SPACE_UID=your_space_uid
 ```
 
 | Key | Where to find it |
 |-----|------------------|
-| `GARCHI_API_KEY` | Dashboard → Settings → API Keys |
-| `GARCHI_SPACE_UID` | Dashboard → your space |
-| `GARCHI_PREVIEW_TOKEN` | Dashboard → Space Settings — lets you render unpublished content |
+| `NUXT_GARCHI_API_KEY` | Dashboard → Settings → API Keys |
+| `NUXT_GARCHI_SPACE_UID` | Dashboard → your space |
+| `NUXT_GARCHI_PREVIEW_TOKEN` | Dashboard → Space Settings — lets you preview drafts in production |
 
-These sit at the top level of `runtimeConfig`, so they're server-only. Nuxt
-never exposes them to the browser.
+Nuxt reads these into the top level of `runtimeConfig` in `nuxt.config.ts`, so
+they're server-only and never reach the browser. Don't put real keys in
+`nuxt.config.ts`, because that file is committed to git.
+
+To preview drafts on a production site, set `NUXT_GARCHI_PREVIEW_TOKEN` and add
+`?preview_token=YOUR_TOKEN` to the page address. With no token set, production
+only shows published content. `npm run dev` always shows drafts.
 
 ```bash
 npm run dev
 ```
 
-Visit `http://localhost:3000` to see the example page rendering live content.
+Visit `http://localhost:3000` to see your home page from Garchi, or `/about` for
+the example page in this kit.
 
+To run it in production:
+
+```bash
+npm run build
+npm run preview
+```
+
+`npm run preview` reads `.env`. When you run `node .output/server/index.mjs`
+yourself, or deploy to a host, set the same variables there.
