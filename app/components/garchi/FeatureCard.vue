@@ -63,7 +63,8 @@ const iconNode = computed((): LucideIcon | null => {
 const sanitized = computed(() =>
   props.description
     ? sanitizeHtml(props.description, {
-        allowedTags: ['p', 'br', 'strong', 'em', 'a', 'span'],
+        // When the whole card is a link, its text can't have links of its own.
+        allowedTags: ['p', 'br', 'strong', 'em', 'span', ...(props.link_url ? [] : ['a'])],
         allowedAttributes: { a: ['href', 'target', 'rel'], '*': ['class'] },
       })
     : ''
