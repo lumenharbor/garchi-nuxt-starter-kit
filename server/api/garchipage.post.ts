@@ -3,14 +3,29 @@ import {garchi} from "../utils/garchi"
 
 export default defineEventHandler(async (event) => {
 
-    const {slug} = await readBody(event)
+    const {slug, previewToken} = await readBody(event)
     const config = useRuntimeConfig()
 
-    const page = await garchi.headless.getPage({
-        slug: slug as string,
-        space_uid: config.GARCHI_SPACE_UID as string,
-        mode: "draft"
-    })
-   
-    return page
+    // Production shows published content, unless the request has the preview token.
+    // "nuxt dev" shows drafts. A blank token never matches, so previews stay off
+    // until one is set.
+    const expected = String(config.GARCHI_PREVIEW_TOKEN ?? "")
+    const canPreview = expected !== "" && previewToken === expected
+
+    try {
+        return await garchi.headless.getPage({
+            slug: slug as string,
+            space_uid: config.GARCHI_SPACE_UID as string,
+            mode: import.meta.dev || canPreview ? "draft" : "live"
+        })
+    } catch (error) {
+        // The SDK throws the API's reply, which has a message but no HTTP status.
+        const message = (error as { message?: string })?.message
+
+        if (message === "Page not found") {
+            throw createError({ statusCode: 404, statusMessage: message })
+        }
+
+        throw new Error(`Garchi API error: ${message ?? "unknown error"}`)
+    }
 })

@@ -11,12 +11,23 @@ const props = defineProps<{
   slug: string;
 }>();
 
-const { data: page } = await useFetch("/api/garchipage", {
+const route = useRoute();
+
+const { data: page, error } = await useFetch("/api/garchipage", {
   method: "POST",
   body: {
     slug: props.slug,
+    previewToken: route.query.preview_token,
   },
 });
+
+if (error.value) {
+  throw createError({
+    statusCode: error.value.statusCode,
+    statusMessage: error.value.statusMessage,
+    fatal: true,
+  });
+}
 
 useHead({
   title: page?.value?.title || "Garchi Nuxt Starter Kit",
