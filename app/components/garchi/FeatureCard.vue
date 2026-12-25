@@ -37,8 +37,8 @@
 </template>
 
 <script setup lang="ts">
-import * as LucideIcons from 'lucide-vue-next'
-import type { LucideIcon } from 'lucide-vue-next'
+import * as LucideIcons from '@lucide/vue'
+import type { LucideIcon } from '@lucide/vue'
 import sanitizeHtml from 'sanitize-html'
 
 const props = defineProps<{

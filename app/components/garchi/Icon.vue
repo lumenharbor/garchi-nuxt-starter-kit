@@ -3,7 +3,7 @@
 </template>
 
 <script setup lang="ts">
-import type { LucideIcon } from 'lucide-vue-next'
+import type { LucideIcon } from '@lucide/vue'
 
 defineProps<{
   iconNode?: LucideIcon | null
