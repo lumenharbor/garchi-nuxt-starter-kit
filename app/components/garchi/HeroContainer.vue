@@ -46,7 +46,7 @@
 
             <div v-if="cta_label" class="mt-10 flex flex-wrap gap-3">
               <a
-                :href="cta_url || '#'"
+                :href="safeUrl(cta_url)"
                 class="group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-slate-900 shadow-lg shadow-white/10 transition-all duration-200 hover:bg-slate-100 hover:shadow-white/20 hover:scale-[1.02]"
               >
                 {{ cta_label }}
@@ -97,7 +97,7 @@
 
           <div v-if="cta_label" class="mt-10 flex flex-wrap justify-center gap-3">
             <a
-              :href="cta_url || '#'"
+              :href="safeUrl(cta_url)"
               class="group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-slate-900 shadow-lg shadow-white/10 transition-all duration-200 hover:bg-slate-100 hover:scale-[1.02]"
             >
               {{ cta_label }}

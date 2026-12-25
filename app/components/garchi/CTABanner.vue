@@ -40,7 +40,7 @@
 
           <div v-if="button_label" class="flex-shrink-0">
             <a
-              :href="button_url || '#'"
+              :href="safeUrl(button_url)"
               class="group inline-flex items-center gap-2.5 rounded-full bg-white px-8 py-4 text-sm font-semibold text-slate-900 shadow-lg shadow-white/10 transition-all duration-200 hover:bg-slate-100 hover:shadow-white/20 hover:scale-[1.02]"
             >
               {{ button_label }}

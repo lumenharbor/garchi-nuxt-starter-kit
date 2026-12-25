@@ -56,9 +56,8 @@ your own. In this project that means:
   body, as untrusted.
 - Clean CMS HTML with `sanitize-html` before `v-html`. Allow only the tags and
   attributes the component needs.
-- Vue doesn't block `javascript:` links. When you add a link that takes its
-  address from the CMS, allow only `http`, `https`, `mailto`, `tel` and relative
-  addresses.
+- Vue doesn't block `javascript:` links. Pass every link address from the CMS
+  through `safeUrl()` from `app/utils/safeUrl.ts`.
 - Production shows drafts only when the request has the right preview token. A
   blank or missing token must never match. Keep this check in
   `server/api/garchipage.post.ts`, never in browser code.

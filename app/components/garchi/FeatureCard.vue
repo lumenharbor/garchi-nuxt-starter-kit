@@ -1,7 +1,7 @@
 <template>
   <component
     :is="link_url ? 'a' : 'div'"
-    :href="link_url || undefined"
+    :href="link_url ? safeUrl(link_url) : undefined"
     class="group relative flex flex-col rounded-2xl border border-slate-100 bg-white p-7 transition-all duration-300 hover:border-slate-200 hover:shadow-[0_8px_40px_rgba(0,0,0,0.08)] hover:-translate-y-1"
     v-bind="$attrs"
   >
