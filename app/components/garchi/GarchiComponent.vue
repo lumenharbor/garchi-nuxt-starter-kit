@@ -1,8 +1,9 @@
 <template>
   <component
+    v-if="typeof Component !== 'string'"
     v-bind="{
       ...section.props,
-      subsections: section.children
+      ...(section.children?.length ? { subsections: section.children } : {})
     }"
     :is="Component"
   />
@@ -15,5 +16,6 @@ const props = defineProps<{
   section: GarchiSection
 }>()
 
+// Gives back the name as a string when there is no matching component
 const Component = resolveComponent(props.section.name)
 </script>
