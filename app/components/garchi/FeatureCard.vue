@@ -7,7 +7,7 @@
   >
     <!-- Icon -->
     <div class="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-slate-50 text-slate-600 ring-1 ring-slate-100 transition-all duration-300 group-hover:bg-violet-50 group-hover:text-violet-600 group-hover:ring-violet-100">
-      <Icon :icon-node="iconNode" class="h-5 w-5" />
+      <Icon :name="icon || 'Star'" class-name="h-5 w-5" />
     </div>
 
     <!-- Title -->
@@ -37,8 +37,6 @@
 </template>
 
 <script setup lang="ts">
-import * as LucideIcons from '@lucide/vue'
-import type { LucideIcon } from '@lucide/vue'
 import sanitizeHtml from 'sanitize-html'
 
 const props = defineProps<{
@@ -47,18 +45,6 @@ const props = defineProps<{
   description?: string
   link_url?: string
 }>()
-
-function toPascalCase(str: string): string {
-  return str
-    .split(/[-_\s]+/)
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
-    .join('')
-}
-
-const iconNode = computed((): LucideIcon | null => {
-  const name = props.icon || 'Star'
-  return (LucideIcons as Record<string, unknown>)[toPascalCase(name)] as LucideIcon | null ?? null
-})
 
 const sanitized = computed(() =>
   props.description
