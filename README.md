@@ -63,3 +63,7 @@ npm run preview
 
 `npm run preview` reads `.env`. When you run `node .output/server/index.mjs`
 yourself, or deploy to a host, set the same variables there.
+
+## Licence
+
+[MIT](LICENSE)
