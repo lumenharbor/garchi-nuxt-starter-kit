@@ -61,6 +61,8 @@ your own. In this project that means:
 - Production shows drafts only when the request has the right preview token. A
   blank or missing token must never match. Keep this check in
   `server/api/garchipage.post.ts`, never in browser code.
+- `lang` in the address sets the content language of a preview. Keep passing it to
+  Garchi, and keep ignoring it on published pages.
 - Check the input and the user's permission in every route in `server/api/`.
   They are public addresses.
 - Before you add a package, check that it is needed, maintained and has no known

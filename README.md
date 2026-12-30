@@ -47,6 +47,10 @@ To preview drafts on a production site, set `NUXT_GARCHI_PREVIEW_TOKEN` and add
 `?preview_token=YOUR_TOKEN` to the page address. With no token set, production
 only shows published content. `npm run dev` always shows drafts.
 
+The Garchi live editor also adds `lang`, the content language you chose there,
+and the preview shows the page in that language. `lang` is ignored on published
+pages.
+
 ```bash
 npm run dev
 ```

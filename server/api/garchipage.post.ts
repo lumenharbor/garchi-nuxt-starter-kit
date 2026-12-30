@@ -3,7 +3,7 @@ import {garchi} from "../utils/garchi"
 
 export default defineEventHandler(async (event) => {
 
-    const {slug, previewToken} = await readBody(event)
+    const {slug, previewToken, lang} = await readBody(event)
     const config = useRuntimeConfig()
 
     // Production shows published content, unless the request has the preview token.
@@ -11,12 +11,16 @@ export default defineEventHandler(async (event) => {
     // until one is set.
     const expected = String(config.GARCHI_PREVIEW_TOKEN ?? "")
     const canPreview = expected !== "" && previewToken === expected
+    const mode = import.meta.dev || canPreview ? "draft" : "live"
 
     try {
         return await garchi.headless.getPage({
             slug: slug as string,
             space_uid: config.GARCHI_SPACE_UID as string,
-            mode: import.meta.dev || canPreview ? "draft" : "live"
+            mode,
+            // The content language chosen in the Garchi editor. Previews only, so an
+            // address cannot change what visitors see.
+            lang: mode === "draft" && typeof lang === "string" && lang ? lang : undefined
         })
     } catch (error) {
         // The SDK throws the API's reply, which has a message but no HTTP status.

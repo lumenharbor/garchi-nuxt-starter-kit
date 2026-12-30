@@ -18,6 +18,7 @@ const { data: page, error } = await useFetch("/api/garchipage", {
   body: {
     slug: props.slug,
     previewToken: route.query.preview_token,
+    lang: route.query.lang,
   },
 });
 
